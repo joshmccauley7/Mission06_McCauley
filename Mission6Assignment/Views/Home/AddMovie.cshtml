@@ -7,8 +7,15 @@
 <h1>Add a Moive to the Collection</h1>
 
 <form method="post">
-    <label asp-for="category">Category</label>
-    <input asp-for="category" />
+    <input type="hidden" asp-for="MovieId" />
+
+    <select asp-for="CategoryId">
+        <option value="">Select a Category</option>
+        @foreach (Category c in ViewBag.Categories)
+        {
+            <option value="@c.CategoryId">@c.CategoryName</option>
+        }
+    </select>
     <br />
 
     <label asp-for="title">Title</label>
@@ -32,8 +39,8 @@
     </select>
     <br />
 
-    <label asp-for="edit">Edited</label>
-    <select asp-for="edit">
+    <label asp-for="edited">Edited</label>
+    <select asp-for="edited">
         <option></option>
         <option value="true">True</option>
         <option value="false">False</option>
@@ -44,9 +51,19 @@
     <input asp-for="lentTo" />
     <br />
 
+    <label asp-for="copiedToPlex">CopiedToPlex</label>
+    <select asp-for="copiedToPlex">
+        <option></option>
+        <option value="true">True</option>
+        <option value="false">False</option>
+    </select>
+    <br />
+
     <label asp-for="notes">Notes</label>
     <textarea asp-for="notes" maxlength="25"></textarea>
     <br />
 
     <button type="submit">Submit Movie</button>
+
+    <div asp-validation-summary="All"></div>
 </form>

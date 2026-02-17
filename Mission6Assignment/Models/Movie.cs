@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Mission6_McCauley.Models
 {
@@ -7,19 +8,25 @@ namespace Mission6_McCauley.Models
         [Key]
         [Required]
         public int MovieId { get; set; }
-        [Required]
-        public string category { get; set; }
-        [Required]
+        [ForeignKey("CategoryId")]
+        public int? CategoryId { get; set; }
+        public Category? Category { get; set; }
+
+        [Required(ErrorMessage = "Please enter a Title")]
         public string title { get; set; }
-        [Required]
-        [Range(1900, 2100)]
+        [Required(ErrorMessage = "Please enter a year")]
+        [Range(1888, 2100)]
+
         public int year { get; set; }
-        [Required]
-        public string director { get; set; }
-        [Required]
-        public string rating { get; set; }
-        public bool? edit { get; set; }
+        
+        public string? director { get; set; }
+        
+        public string? rating { get; set; }
+        [Required(ErrorMessage = "Please enter an edited status")]
+        public bool edited { get; set; }
         public string? lentTo {  get; set; }
+        [Required(ErrorMessage = "Please enter a Copied To Plex Status")]
+        public bool copiedToPlex { get; set; }
         [MaxLength(250)]
         public string? notes { get; set; }
     }
